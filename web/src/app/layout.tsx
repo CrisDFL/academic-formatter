@@ -26,12 +26,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Usado para envolver la aplicación con el proveedor de temas,
+        permitiendo cambiar entre temas claro y oscuro, o el por defecto del sistema. */}
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
+          {/*Todo lo que va a dentro de la app representa children*/}
           {children}
         </ThemeProvider>
       </body>
