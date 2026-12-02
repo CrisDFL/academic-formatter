@@ -11,7 +11,7 @@ export default async function Dashboard() {
     const { data: {user} } = await supabase.auth.getUser();
 
     // si no hay usuario autenticado, redirigimos al login
-    // protege la ruta del dashboard, evitando que usuarios no autenticados puedan acceder a ella
+    // protege la ruta del dashboard, evitando que usuarios no autenticados puedan acceder a ella - unico seguro por ahora
     if (!user) {
         redirect("/login");
     }
@@ -22,6 +22,7 @@ export default async function Dashboard() {
 
     // hacemos una petición a la ruta protegida /auth/me de nuestra API, pasando el JWT del usuario autenticado en la cabecera Authorization
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/me`, {
+        headers: {
             "Authorization": `Bearer ${session?.access_token}`
         },
         cache: "no-store"
