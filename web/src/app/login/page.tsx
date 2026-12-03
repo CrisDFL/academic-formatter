@@ -22,14 +22,13 @@ function LoginContent () {
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         // Evita que el formulario recargue la página al enviarse.
         e.preventDefault();
-        
         // Creamos una instancia del cliente de Supabase.
         const supabase = createSupabaseClient();
 
+        setLoading(true);
         // Intentamos iniciar sesión con el correo y la contraseña de los estados.
         const { error } = await supabase.auth.signInWithPassword({ email, password });
 
-        setLoading(true);
 
         // Si Supabase devuelve un error, lo mostramos.
         if (error) {
@@ -43,16 +42,20 @@ function LoginContent () {
         }
     }
 
-//--------------------Función para manejar el inicio de sesión con GitHub mediante OAuth.
-    const handleGithubLogin = async () => {
-        const supabase  = createSupabaseClient();
-
-        await supabase.auth.signInWithOAuth({
-            provider: "github",
-            // redirige al usuario a la ruta de callback después de iniciar sesión con GitHub, pasando la URL de origen como parámetro
-            options:{ redirectTo: `${window.location.origin}/auth/callback` },
+//--------------------Funcion general para manejar el inicio de sesión con OAuth (GitHub o Google) y redirigir al usuario a la página de callback de autenticación.
+    const handleOAuthLogin = async (provider: 'github' | 'google') => {
+        const supabase = createSupabaseClient();
+        setLoading(true);
+        const { error } =  await supabase.auth.signInWithOAuth({
+            provider,
+            options: { redirectTo: `${window.location.origin}/auth/callback` },
         });
 
+        if (error) {
+            setLoading(false);
+            console.error(`Error al iniciar sesión con ${provider}:`, error);
+            setErrorMessage(`Error al iniciar sesión con ${provider}: ` + error.message);
+        }
     }
 
     return (
@@ -65,9 +68,6 @@ function LoginContent () {
                     <Button type="submit" className="mt-4" disabled={loading}>
                         {loading ? "Iniciando sesión..." : "Iniciar Sesión"}
                     </Button>
-                    {
-                        errorMessage && <p className="text-red-500 mt-2">{errorMessage}</p> // && operador lógico que permite renderizar el mensaje de error solo si existe un mensaje de error
-                    }
                 </form>
                 {/* Contenedor independiente para OAuth */}
                 <div className="flex flex-col w-full max-w-sm gap-3 mt-4">
@@ -77,8 +77,11 @@ function LoginContent () {
                         <div className="grow border-t border-gray-300"></div>
                     </div>
 
-                    <Button type="button" variant="outline" onClick={handleGithubLogin}>
+                    <Button type="button" variant="outline" onClick={() => handleOAuthLogin("github")} disabled={loading}>
                         Iniciar Sesión con GitHub
+                    </Button>
+                    <Button type="button" variant="outline" onClick={() => handleOAuthLogin("google")} disabled={loading}>
+                        Iniciar Sesión con Google
                     </Button>
 
                     {errorMessage && <p className="text-red-500 text-sm mt-2">{errorMessage}</p>}
