@@ -1,0 +1,11 @@
+$kind: http-request
+name: Update
+url: '{{baseUrl}}/documents/{{documentId}}'
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "title": "Updated title"
+    }
+order: 4000

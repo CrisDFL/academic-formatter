@@ -1,0 +1,12 @@
+$kind: collection
+name: Academic Formatter API
+description: Collection generated from the NestJS controllers in api/src.
+variables:
+  - key: baseUrl
+    value: 'http://localhost:3001'
+  - key: documentId
+    value: ''
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'

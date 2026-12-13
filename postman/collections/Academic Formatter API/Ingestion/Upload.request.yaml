@@ -1,0 +1,12 @@
+$kind: http-request
+name: Upload
+url: '{{baseUrl}}/ingestion/upload'
+method: POST
+body:
+  type: formdata
+  content:
+    - key: file
+      type: file
+      src: ''
+      description: File to extract text from (max 5 MB)
+order: 1000

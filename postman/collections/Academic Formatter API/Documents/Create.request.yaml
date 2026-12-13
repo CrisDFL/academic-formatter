@@ -1,0 +1,20 @@
+$kind: http-request
+name: Create
+url: '{{baseUrl}}/documents'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "title": "My thesis",
+      "contentRaw": "Raw text of the document"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const body = pm.response.json();
+      if (body && body.id) {
+        pm.collectionVariables.set('documentId', body.id);
+      }
+order: 1000

@@ -1,0 +1,28 @@
+$kind: http-request
+name: Login (Supabase)
+url: '{{supabaseUrl}}/auth/v1/token?grant_type=password'
+method: POST
+headers:
+  apikey: '{{supabaseAnonKey}}'
+  Content-Type: application/json
+queryParams:
+  - key: grant_type
+    value: password
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{email}}",
+      "password": "{{password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const token = pm.response.json().access_token;
+      if (token) {
+        pm.environment.set('token', token);
+      }
+order: 1000

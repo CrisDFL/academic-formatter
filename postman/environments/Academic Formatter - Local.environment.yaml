@@ -1,0 +1,15 @@
+name: Academic Formatter - Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:3001'
+  - key: supabaseUrl
+    value: 'https://whyjxnfrjshytoqjkitn.supabase.co'
+  - key: supabaseAnonKey
+    value: ''
+  - key: email
+    value: ''
+  - key: password
+    secret: true
+  - key: token
+    secret: true
+color: 0

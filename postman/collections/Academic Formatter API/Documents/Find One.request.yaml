@@ -1,0 +1,5 @@
+$kind: http-request
+name: Find One
+url: '{{baseUrl}}/documents/{{documentId}}'
+method: GET
+order: 3000

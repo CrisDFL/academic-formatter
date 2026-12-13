@@ -7,6 +7,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AuthController } from './auth/auth.controller';
 import { AuthModule } from './auth/auth.module';
 import { DocumentsModule } from './documents/documents.module';
+import { IngestionModule } from './ingestion/ingestion.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { DocumentsModule } from './documents/documents.module';
     ConfigModule.forRoot({ isGlobal: true }),
     AuthModule,
     DocumentsModule,
+    IngestionModule,
   ],
   controllers: [AppController, AuthController],
   providers: [AppService],

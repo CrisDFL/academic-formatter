@@ -1,0 +1,5 @@
+$kind: http-request
+name: Delete
+url: '{{baseUrl}}/documents/{{documentId}}'
+method: DELETE
+order: 5000
