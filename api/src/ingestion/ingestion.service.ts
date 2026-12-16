@@ -2,10 +2,10 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import * as mammoth from 'mammoth';
 import { PDFParse } from 'pdf-parse';
 
-type ContentFormat = 'text' | 'markdown' | 'html';
+export type ContentFormat = 'text' | 'markdown' | 'html';
 
 // Define una interfaz para el contenido extraído de los archivos, que incluye el nombre del archivo, el contenido y el formato del contenido.
-interface ExtractedContent {
+export interface ExtractedContent {
   filename: string;
   content: string;
   format: ContentFormat;
@@ -69,7 +69,7 @@ export class IngestionService {
     }
   }
 
-  async extractText(file: Express.Multer.File) {
+  async extractText(file: Express.Multer.File): Promise<ExtractedContent> {
     // extrae el nombre del archivo y la extensión en un array (como campos aparte separados por el punto)
     // extrae unicamentre la extensión del archivo y la convierte a minúsculas
     const extension = file.originalname.split('.').pop()?.toLowerCase();
