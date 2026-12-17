@@ -17,13 +17,18 @@ export class DocumentsService {
     createDocumentDto: CreateDocumentDto,
     request: AuthenticatedRequest,
   ) {
-    const { title, contentRaw } = createDocumentDto;
+    const { title, contentRaw, contentFormat } = createDocumentDto;
     const user_id = request.user.id;
 
     const { data, error } = await this.databaseService
       .getClient()
       .from('documents')
-      .insert({ title, content_raw: contentRaw, user_id })
+      .insert({
+        user_id,
+        title,
+        content_raw: contentRaw,
+        content_format: contentFormat,
+      })
       .select()
       .single();
 
@@ -73,13 +78,13 @@ export class DocumentsService {
     updateDocumentDto: UpdateDocumentDto,
     request: AuthenticatedRequest,
   ) {
-    const { title, contentRaw } = updateDocumentDto;
+    const { title, contentRaw, contentFormat } = updateDocumentDto;
     const userId = request.user.id;
 
     const { data, error } = await this.databaseService
       .getClient()
       .from('documents')
-      .update({ title, content_raw: contentRaw })
+      .update({ title, content_raw: contentRaw, content_format: contentFormat })
       .eq('id', id)
       .eq('user_id', userId)
       .select()

@@ -9,6 +9,7 @@ export type Database = {
           content_raw: string | null;
           created_at: string;
           updated_at: string;
+          content_format?: string | null;
         };
 
         Insert: {
@@ -18,6 +19,7 @@ export type Database = {
           content_raw?: string | null;
           created_at?: string;
           updated_at?: string;
+          content_format?: string | null;
         };
 
         Update: {
@@ -27,6 +29,7 @@ export type Database = {
           content_raw?: string | null;
           created_at?: string;
           updated_at?: string;
+          content_format?: string | null;
         };
 
         Relationships: [];
